@@ -1,4 +1,5 @@
 <script>
+    import { resolve } from "$app/paths";
     import ArrowLeft from "@lucide/svelte/icons/arrow-left";
     import Check from "@lucide/svelte/icons/check";
     import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
@@ -154,7 +155,7 @@
         <h1 class="font-bold">Skyscrapers</h1>
         <div class="-mr-2.5 flex">
             <a
-                href="/"
+                href={resolve("/")}
                 class="icon"
                 aria-label="All puzzles"
                 title="All puzzles"

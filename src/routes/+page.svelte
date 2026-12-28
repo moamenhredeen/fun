@@ -1,4 +1,5 @@
 <script>
+	import { resolve } from '$app/paths';
 	import { load } from '#lib/progress.js';
 	import { puzzles } from '#lib/puzzles.js';
 
@@ -24,7 +25,7 @@
 		{#each puzzles as puzzle (puzzle.slug)}
 			<li>
 				{#if puzzle.built}
-					<a href="/{puzzle.slug}" class="group block text-accent">
+					<a href={resolve(`/${puzzle.slug}`)} class="group block text-accent">
 						<div class="aspect-square p-[10%]" aria-hidden="true">{@html puzzle.symbol}</div>
 						<h2
 							class="mt-4 text-xl font-semibold tracking-tight underline-offset-4 group-hover:underline"

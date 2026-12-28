@@ -7,7 +7,7 @@ import starBattle from './symbols/star-battle.svg?raw';
 import zebraGrid from './symbols/zebra-grid.svg?raw';
 
 /** The puzzles on the home page. The slug is also the route: src/routes/<slug>. */
-export const puzzles = [
+export const puzzles = /** @type {const} */ ([
 	{
 		slug: 'skyscrapers',
 		name: 'Skyscrapers',
@@ -57,4 +57,4 @@ export const puzzles = [
 		symbol: zebraGrid,
 		built: false
 	}
-];
+]);

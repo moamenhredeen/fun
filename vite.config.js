@@ -15,6 +15,8 @@ export default defineConfig({
           filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
       },
       adapter: adapter(),
+      // GitHub Pages serves the site from /fun, set in .github/workflows/deploy.yml.
+      paths: { base: process.env.BASE_PATH ?? "" },
     }),
   ],
   test: {
