@@ -2,6 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { load } from '#lib/progress.js';
 	import { puzzles } from '#lib/puzzles.js';
+	import ThemeToggle from '#lib/ThemeToggle.svelte';
 
 	/** @param {string} slug */
 	function statusText(slug) {
@@ -17,7 +18,10 @@
 </svelte:head>
 
 <main class="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-	<h1 class="text-5xl font-bold tracking-tighter sm:text-6xl">fun</h1>
+	<header class="flex items-center justify-between">
+		<h1 class="text-5xl font-bold tracking-tighter sm:text-6xl">fun</h1>
+		<div class="-mr-2.5"><ThemeToggle /></div>
+	</header>
 
 	<ul
 		class="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 sm:mt-14 sm:gap-x-14 sm:gap-y-16 md:grid-cols-3"

@@ -4,15 +4,28 @@
 @theme {
 	--font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
 
-	--color-ink: #0a0a0a;
-	--color-muted: #5c5c5c;
-	--color-shade: #ededed;
-	--color-accent: #1a3cff;
-	--color-error: #d6001c;
+	/* light-dark(a, b): a in light mode, b in dark mode. */
+	--color-paper: light-dark(#ffffff, #121212);
+	--color-ink: light-dark(#0a0a0a, #f2f2f2);
+	--color-muted: light-dark(#5c5c5c, #a3a3a3);
+	--color-shade: light-dark(#ededed, #2a2a2a);
+	--color-accent: light-dark(#1a3cff, #8098ff);
+	--color-error: light-dark(#d6001c, #ff6b6b);
+}
+
+:root {
+	color-scheme: light dark;
+}
+/* Set by ThemeToggle.svelte. */
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
 }
 
 body {
-	background: white;
+	background: var(--color-paper);
 	color: var(--color-ink);
 	-webkit-font-smoothing: antialiased;
 }

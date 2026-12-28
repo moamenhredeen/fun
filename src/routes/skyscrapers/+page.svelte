@@ -1,14 +1,15 @@
 <script>
     import { resolve } from "$app/paths";
-    import ArrowLeft from "@lucide/svelte/icons/arrow-left";
     import Check from "@lucide/svelte/icons/check";
-    import CircleQuestionMark from "@lucide/svelte/icons/circle-question-mark";
+    import Info from "@lucide/svelte/icons/info";
     import Eraser from "@lucide/svelte/icons/eraser";
     import Eye from "@lucide/svelte/icons/eye";
     import Pencil from "@lucide/svelte/icons/pencil";
+    import ChevronLeft from "@lucide/svelte/icons/chevron-left";
     import RotateCcw from "@lucide/svelte/icons/rotate-ccw";
     import X from "@lucide/svelte/icons/x";
     import { load, save } from "#lib/progress.js";
+    import ThemeToggle from "#lib/ThemeToggle.svelte";
     import Help from "./Help.svelte";
     import { SIZE, clues, findMistakes, solution } from "./rules.js";
 
@@ -152,24 +153,27 @@
 
 <main class="flex min-h-svh flex-col px-4">
     <header class="flex items-center justify-between">
-        <h1 class="font-bold">Skyscrapers</h1>
-        <div class="-mr-2.5 flex">
+        <div class="flex items-center">
             <a
                 href={resolve("/")}
                 class="icon"
                 aria-label="All puzzles"
                 title="All puzzles"
             >
-                <ArrowLeft />
+                <ChevronLeft />
             </a>
+            <h1 class="font-bold">Skyscrapers</h1>
+        </div>
+        <div class="-mr-2.5 flex">
             <button
                 class="icon"
                 aria-label="Help"
                 title="Help"
                 onclick={() => help.showModal()}
             >
-                <CircleQuestionMark />
+                <Info />
             </button>
+            <ThemeToggle />
         </div>
     </header>
 
@@ -260,7 +264,7 @@
 
 <dialog
     bind:this={help}
-    class="h-full max-h-none w-full max-w-none px-4"
+    class="h-full max-h-none w-full max-w-none bg-paper text-ink px-4"
     aria-label="How to play"
 >
     <div class="-mr-2.5 flex justify-end">
@@ -333,15 +337,15 @@
     }
     .cell.filled {
         background: var(--color-ink);
-        color: white;
+        color: var(--color-paper);
     }
     .cell.selected {
         background: var(--color-accent);
-        color: white;
+        color: var(--color-paper);
     }
     .cell.wrong {
         background: var(--color-error);
-        color: white;
+        color: var(--color-paper);
     }
     .cell.wrong.selected {
         box-shadow: inset 0 0 0 0.8cqw var(--color-accent);
@@ -373,7 +377,7 @@
     }
     .digits button:hover {
         background: var(--color-ink);
-        color: white;
+        color: var(--color-paper);
     }
 
     .actions {

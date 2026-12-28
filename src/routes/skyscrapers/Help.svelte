@@ -220,7 +220,7 @@
 		justify-content: center;
 		height: calc(var(--height) * 1.75rem);
 		background: var(--color-ink);
-		color: white;
+		color: var(--color-paper);
 		font-weight: 600;
 	}
 	.building.hidden {
@@ -230,7 +230,7 @@
 	button.building:hover,
 	.building.picked {
 		background: var(--color-accent);
-		color: white;
+		color: var(--color-paper);
 	}
 
 	.cells,
@@ -253,7 +253,7 @@
 	}
 	.cell.filled {
 		background: var(--color-ink);
-		color: white;
+		color: var(--color-paper);
 	}
 	.cell.fresh {
 		background: var(--color-accent);
