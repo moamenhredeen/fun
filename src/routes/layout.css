@@ -33,3 +33,15 @@ body {
 button:enabled {
 	cursor: pointer;
 }
+
+/* The crossfade between pages, see +layout.svelte. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 200ms;
+}
+@media (prefers-reduced-motion: reduce) {
+	::view-transition-old(root),
+	::view-transition-new(root) {
+		animation: none;
+	}
+}
