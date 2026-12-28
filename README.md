@@ -1,54 +1,18 @@
-# sv
+# fun
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
-
-## Creating a project
-
-If you're seeing this, you've probably already done this step. Congrats!
+A small collection of hard puzzles. SvelteKit, Tailwind CSS, no backend. Progress is saved in the browser.
 
 ```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-npx sv@1.12.1 create --template minimal --types jsdoc --add vitest="usages:unit" tailwindcss="plugins:none" devtools="plugins:rolldown,vite,vitest,oxc" sveltekit-adapter="adapter:static" --install npm fun
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
+npm install
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
+npm test
+npm run check
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
+## Adding a puzzle
+
+1. Create `src/routes/<slug>/+page.svelte`. The page owns the whole screen: layout, colors, controls, and a link back home.
+2. Use `load` and `save` from `#lib/progress.js` to remember the board and show its status on the home page.
+3. Add it to `src/lib/puzzles.js` with `built: true` and a symbol from `src/lib/symbols/`.
+4. Test that it has exactly one solution.

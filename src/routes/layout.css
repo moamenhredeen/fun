@@ -1,1 +1,22 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+
+@theme {
+	--font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+
+	--color-ink: #0a0a0a;
+	--color-muted: #5c5c5c;
+	--color-shade: #ededed;
+	--color-accent: #1a3cff;
+	--color-error: #d6001c;
+}
+
+body {
+	background: white;
+	color: var(--color-ink);
+	-webkit-font-smoothing: antialiased;
+}
+
+button:enabled {
+	cursor: pointer;
+}
